@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Vantage Cache</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 40px;
+            text-align: center;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #F97316;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #F97316;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #ea580c;
+        }
+        .success {
+            color: #10b981;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔧 Vantage Cache Cleaner</h1>
+        <p>This will clear all cached user data and force a fresh login.</p>
+        <p><strong>You will need to log in again after clearing cache.</strong></p>
+        <button onclick="clearCache()">Clear Cache & Logout</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function clearCache() {
+            // Clear all localStorage
+            localStorage.clear();
+            
+            // Clear sessionStorage
+            sessionStorage.clear();
+            
+            // Clear auth token
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            
+            // Show success message
+            document.getElementById('result').innerHTML = 
+                '<p class="success">✅ Cache cleared successfully!<br>Redirecting to login...</p>';
+            
+            // Redirect to main app after 2 seconds
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
