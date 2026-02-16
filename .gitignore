@@ -27,6 +27,9 @@ fraud_system/venv/
 *.db
 *.sqlite3
 
+# Large model cache (re-downloaded on first run)
+server/faiss_data/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
